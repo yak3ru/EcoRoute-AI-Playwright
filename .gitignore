@@ -1,16 +1,7 @@
-# Dependencies
 node_modules/
-
-# Environment variables
 .env
 .env.*
 !.env.example
-
-# Playwright generated files
 playwright-report/
 test-results/
-playwright/.auth/
-blob-report/
-
-# Operating system files
 .DS_Store

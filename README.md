@@ -1,338 +1,92 @@
-# EcoRoute AI - Playwright Test Automation
+# EcoRoute AI | Playwright end-to-end tests
 
-## Project Overview
+The 32 Chromium scenarios exercise [EcoRoute AI](https://ecorouteai.com/) as a waste collection planner for Talamban. Route planning covers operation dates, collection areas and vehicles. History covers collection records, dashboard periods and CSV files. The suite follows the [Playwright reference project](https://github.com/deanbarquio/playwright-automation) and uses the assignment's top-level page and data folders.
 
-This project contains the automated end-to-end test suite for EcoRoute AI, developed as a final project for Testing and Quality Assurance (TestQUA).
+## Run locally
 
-EcoRoute AI is a waste collection management system designed to improve waste generation prediction, collection planning, and route optimization in Barangay Talamban, Cebu City.
+Use Node.js 22 LTS or 24 LTS and npm. Open a terminal in the extracted folder containing package.json.
 
-The automation suite verifies the functionality, input validation, and reliability of six major system modules using Playwright.
-
-## Application Under Test
-
-- Application: EcoRoute AI
-- Website: https://ecorouteai.com/
-- Testing Framework: Playwright
-- Programming Language: JavaScript
-- Browser: Chromium
-- Design Pattern: Page Object Model (POM)
-
-## Testing Objectives
-
-- Verify the functionality of major system modules.
-- Validate user inputs and error handling.
-- Automate historical waste data imports through CSV drag-and-drop.
-- Verify account registration, onboarding, and authentication.
-- Validate collection area selection and truck management.
-- Generate HTML test reports and video recordings.
-- Improve test repeatability through automated test account management.
-
-## Test Execution Summary
-
-| Module | Total | Passed | Failed |
-|---|---:|---:|---:|
-| Authentication | 4 | 4 | 0 |
-| Dashboard | 3 | 3 | 0 |
-| Onboarding | 5 | 5 | 0 |
-| Waste Data Analytics | 9 | 9 | 0 |
-| Route Planning | 4 | 4 | 0 |
-| Truck Management | 5 | 5 | 0 |
-| **Total** | **30** | **30** | **0** |
-
-**Final Pass Rate: 100%**
-
-## Test Case Coverage
-
-### Authentication
-
-| Test ID | Test Scenario |
-|---|---|
-| AUTH-01 | Login with valid credentials |
-| AUTH-02 | Reject invalid credentials |
-| AUTH-03 | Validate empty login fields |
-| AUTH-04 | Logout successfully |
-
-### Dashboard
-
-| Test ID | Test Scenario |
-|---|---|
-| DASH-01 | Display dashboard summary cards |
-| DASH-02 | Navigate through waste collection history |
-| DASH-03 | Display AI prediction insight |
-
-### Onboarding
-
-| Test ID | Test Scenario |
-|---|---|
-| ONB-01 | Select Talamban collection areas |
-| ONB-02 | Drag and drop historical waste CSV |
-| ONB-03 | Remove uploaded historical waste CSV |
-| ONB-04 | Reject unsupported file format |
-| ONB-05 | Complete onboarding with waste data and truck |
-
-### Waste Data Analytics
-
-| Test ID | Test Scenario |
-|---|---|
-| WD-01 | Display historical waste collection records |
-| WD-02 | Search for an existing collection area |
-| WD-03 | Search for a nonexistent collection area |
-| WD-04 | Filter biodegradable waste records |
-| WD-05 | Change the historical date range |
-| WD-06 | Drag and drop and validate historical waste CSV |
-| WD-07 | Successfully import historical waste CSV |
-| WD-08 | Detect existing records and cancel overwrite |
-| WD-09 | Export waste data as CSV |
-
-### Route Planning
-
-| Test ID | Test Scenario |
-|---|---|
-| RP-01 | Display Route Planning dashboard |
-| RP-02 | Select today and validate unavailable operation dates |
-| RP-03 | View predefined Talamban collection areas |
-| RP-04 | Search predefined collection areas |
-
-### Truck Management
-
-| Test ID | Test Scenario |
-|---|---|
-| TRK-01 | View registered collection trucks |
-| TRK-02 | Reject missing required truck information |
-| TRK-03 | Reject invalid truck capacity |
-| TRK-04 | Successfully register a collection truck |
-| TRK-05 | Update collection truck information |
-
-## Project Structure
-
-```text
-EcoRoute-AI-Playwright/
-├── fixtures/
-│   ├── Historical Waste Data.csv
-│   └── invalid-file.txt
-├── pages/
-│   ├── AccountPage.js
-│   ├── LoginPage.js
-│   ├── DashboardPage.js
-│   ├── OnboardingPage.js
-│   ├── WasteDataPage.js
-│   ├── RoutePlanningPage.js
-│   └── TruckManagementPage.js
-├── tests/
-│   ├── authentication.spec.js
-│   ├── dashboard.spec.js
-│   ├── onboarding.spec.js
-│   ├── waste-data.spec.js
-│   ├── route-planning.spec.js
-│   └── trucks.spec.js
-├── utils/
-│   ├── fileUpload.js
-│   └── qaSession.js
-├── .env.example
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── playwright.config.js
-└── README.md
-```
-
-## Prerequisites
-
-Ensure that the following are installed:
-
-- Node.js
-- npm
-- Git
-
-An internet connection and an authorized EcoRoute AI test account are also required.
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/yak3ru/EcoRoute-AI-Playwright.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd EcoRoute-AI-Playwright
-```
-
-Install the required dependencies:
-
-```bash
+```sh
 npm ci
-```
-
-Install the Chromium browser:
-
-```bash
 npx playwright install chromium
 ```
 
-## Environment Configuration
+If you already have the original private `.env`, copy it into this directory locally. Otherwise copy `.env.example` to `.env.test` and fill in the values below. Process environment variables take precedence, followed by `.env.test` and then `.env`.
 
-Create a `.env` file in the root directory using `.env.example` as a reference.
+| Variable | Purpose |
+| --- | --- |
+| BASE_URL | Defaults to https://ecorouteai.com/ |
+| TEST_USERNAME, TEST_PASSWORD | Dedicated QA login with completed onboarding, at least one truck, Talamban areas and the supplied historical data, including biodegradable records at USC Talamban Campus |
+| QA_EMAIL_BASE | An address you control that supports plus aliases for temporary test users |
+| ONBOARDING_PASSWORD | A test-only password that meets signup rules |
+| ALLOW_TEST_WRITES | Set to `true` only on an approved test workspace to run the full suite. Missing settings cause clear failures instead of silently skipping tests. |
+| RECORD_VIDEO | Optional. Use `true` for per-test recordings of successful runs as well as failures. |
 
-```env
-TEST_USERNAME="your_test_username"
-TEST_PASSWORD="your_test_password"
-
-QA_EMAIL_BASE="your_test_email@gmail.com"
-ONBOARDING_PASSWORD="your_onboarding_password"
-
-ALLOW_TEST_WRITES=true
+```sh
+npm run typecheck
+npm test
+npm run report
 ```
 
-The primary test account must have completed onboarding, contain historical waste records, have at least one registered truck, and have no active collection operation.
+| Command | Purpose |
+| --- | --- |
+| `npm test -- --list` | List all cases without starting a browser |
+| `npm test -- -g "TC-13"` | Run a single case independently |
+| `npm test -- -g "TC-0[2356]"` | Run the four public scenarios without credentials |
+| `npm run test:headed` | Watch the suite with one worker |
+| `npm run test:ui` | Inspect tests in Playwright UI mode |
 
-The QA email must support email aliases using plus addressing.
+## Test design and cleanup
 
-Test credentials are provided separately for security purposes.
+- `playwright.config.ts` enables fully parallel scheduling with two workers by default. Repeated sign-ins can trigger EcoRoute's rate limit. If the app asks you to wait, let the limit clear before running again.
+- `tests/fixtures/index.ts` keeps a signed-in snapshot in worker memory for feature tests. Each test gets a fresh browser context. Authentication scenarios use their own sessions. No login state is committed.
+- `pages/` contains page objects. `utils/fileUpload.ts` dispatches real browser drag and drop events. `test-data/` contains constants and the original valid and invalid files.
+- TC-14 through TC-18, TC-30 and TC-31 register unique temporary accounts. The fixture completes unfinished onboarding when needed to access settings, checks username and email, then deletes only its own temporary account. CSV writes run there. TC-30 and TC-31 each seed their own history.
+- TC-21 through TC-23 use unique test truck names. Cleanup checks the vehicle list before removing that exact truck. An interruption or failed cleanup may leave test data. Review the terminal and verify the generated identity before removing any leftover record.
+- Screenshots, traces and videos on failure go to `test-results/`. Run `npm run report` to open the HTML report. Keep raw artifacts private because browser actions, steps and downloads can contain credentials or account data.
 
-Only enable test writes when using an authorized testing workspace.
+## Submission
+ 
+[View the Chromium report screenshot](evidence/EcoRoute-Results.png) from 17 December 2026. All 32 tests passed in 6.8 minutes with two workers, no skips and no flaky results. The verification environment used a separate Chromium executable and network proxy with trace and video capture disabled for the full run. The distributed configuration uses Playwright Chromium and retains failure artifacts.
 
-## Running the Tests
 
-### Run all 30 test cases
+Use the clean source ZIP, a repository link and a screenshot of the report summary. Record the headed run if a continuous demonstration is required. Before sharing, check the video for private data. Upload the recording to Google Drive, select **Anyone with the link** and **Viewer**, then test the link in a signed-out window. Keep local credentials, dependencies, Git metadata and raw reports out of the ZIP.
 
-```bash
-npx playwright test
-```
+## Test case matrix
 
-### Run with the browser visible
+The original suite used AUTH, DASH, RP, ONB, TRK and WD identifiers. The legacy column preserves that mapping. TC-05 and TC-06 add direct guest navigation and a mobile interaction.
 
-```bash
-npx playwright test --headed
-```
-
-### List all test cases
-
-```bash
-npx playwright test --list
-```
-
-### Run an individual module
-
-```bash
-npx playwright test tests/authentication.spec.js
-npx playwright test tests/dashboard.spec.js
-npx playwright test tests/onboarding.spec.js
-npx playwright test tests/waste-data.spec.js
-npx playwright test tests/route-planning.spec.js
-npx playwright test tests/trucks.spec.js
-```
-
-### Run a specific test case
-
-```bash
-npx playwright test -g "WD-01" --headed
-```
-
-## Automated Test Account Management
-
-The onboarding module automatically generates a unique temporary QA account for test execution.
-
-The account management process includes:
-
-1. Generating a unique username and email alias.
-2. Registering the temporary account.
-3. Saving the authenticated browser session.
-4. Executing the five onboarding test cases.
-5. Completing onboarding.
-6. Deleting the temporary account after successful completion.
-
-This approach allows the onboarding tests to be executed repeatedly without manually creating a new account.
-
-The primary test account is separate from the temporary onboarding account.
-
-If onboarding fails before completion, the temporary account may be retained because incomplete accounts cannot access account settings.
-
-## CSV Drag-and-Drop Automation
-
-The automation suite uses the provided Historical Waste Data.csv file containing 1,224 historical waste records across 17 predefined Talamban collection areas.
-
-The CSV fixture is used in both the Onboarding and Waste Data Analytics modules.
-
-The automated scenarios include:
-
-- Drag-and-drop file upload
-- CSV validation
-- Removal of uploaded files
-- Unsupported file format validation
-- Successful historical data import
-- Duplicate record detection
-- Overwrite confirmation cancellation
-- CSV export validation
-
-## Test Automation Approach
-
-The project follows the Page Object Model design pattern to separate application locators, reusable actions, and test assertions.
-
-The automation suite uses:
-
-- Reusable page objects
-- Playwright fixtures
-- Environment-based credentials
-- Web-first assertions
-- API response synchronization
-- Dynamic test data generation
-- Automated account registration and cleanup
-- Temporary truck creation and cleanup
-- Sequential test execution
-
-## HTML Test Report
-
-After executing the tests, open the generated HTML report using:
-
-```bash
-npx playwright show-report
-```
-
-The HTML report provides:
-
-- Test execution results
-- Passed and failed test counts
-- Individual test durations
-- Error details
-- Screenshots
-- Video recordings
-- Trace information for failed tests
-
-The generated report is stored in:
-
-```text
-playwright-report/
-```
-
-## Video Recording
-
-Playwright is configured to record test execution.
-
-Individual test recordings are stored in:
-
-```text
-test-results/
-```
-
-The recordings can also be accessed through the generated HTML report.
-
-## Security and Data Protection
-
-Sensitive credentials are stored in a local `.env` file and excluded from version control.
-
-The automation must only be executed using authorized test accounts and test data.
-
-Generated reports and recordings should be reviewed before sharing to ensure that sensitive information is not exposed.
-
-## Final Results
-
-The final test execution successfully completed all 30 automated test cases using Chromium, achieving a 100% pass rate.
-
-The project demonstrates automated functional testing, input validation, reusable test architecture, CSV file handling, and automated test account management.
-
-## Academic Purpose
-
-Developed in partial fulfillment of the final project requirements for Testing and Quality Assurance (TestQUA).
+| ID | Scenario and expected result | Module | Priority | Spec file path | Legacy |
+| --- | --- | --- | --- | --- | --- |
+| TC-01 | Valid credentials open the dashboard | Authentication | High | [tests/e2e/auth/authentication.spec.ts](tests/e2e/auth/authentication.spec.ts) | AUTH-01 |
+| TC-02 | Invalid credentials show an error and keep the user on Login | Authentication | High | [tests/e2e/auth/authentication.spec.ts](tests/e2e/auth/authentication.spec.ts) | AUTH-02 |
+| TC-03 | Empty login requires a username or email | Authentication | Medium | [tests/e2e/auth/authentication.spec.ts](tests/e2e/auth/authentication.spec.ts) | AUTH-03 |
+| TC-04 | Logout clears access to the dashboard | Authentication | High | [tests/e2e/auth/authentication.spec.ts](tests/e2e/auth/authentication.spec.ts) | AUTH-04 |
+| TC-05 | Guests opening Route Planning are redirected to Login | Authentication | High | [tests/e2e/auth/authentication.spec.ts](tests/e2e/auth/authentication.spec.ts) | New |
+| TC-06 | Mobile users can reveal and mask a password without losing it | Authentication | Low | [tests/e2e/auth/authentication.spec.ts](tests/e2e/auth/authentication.spec.ts) | New |
+| TC-07 | Dashboard shows four populated collection summaries | Dashboard | High | [tests/e2e/dashboard/dashboard.spec.ts](tests/e2e/dashboard/dashboard.spec.ts) | DASH-01 |
+| TC-08 | History goes back seven days and returns to the current week | Dashboard | Medium | [tests/e2e/dashboard/dashboard.spec.ts](tests/e2e/dashboard/dashboard.spec.ts) | DASH-02 |
+| TC-09 | AI insight shows a prediction label and explanatory text | Dashboard | Medium | [tests/e2e/dashboard/dashboard.spec.ts](tests/e2e/dashboard/dashboard.spec.ts) | DASH-03 |
+| TC-10 | Route Planning shows operation controls, metrics and details | Route planning | Medium | [tests/e2e/routes/route-planning.spec.ts](tests/e2e/routes/route-planning.spec.ts) | RP-01 |
+| TC-11 | Calendar allows today and disables unavailable dates | Route planning | Medium | [tests/e2e/routes/route-planning.spec.ts](tests/e2e/routes/route-planning.spec.ts) | RP-02 |
+| TC-12 | Area dialog lists USC Talamban Campus with a map and selection count | Route planning | Low | [tests/e2e/routes/route-planning.spec.ts](tests/e2e/routes/route-planning.spec.ts) | RP-03 |
+| TC-13 | Area search shows one campus match or an empty result | Route planning | High | [tests/e2e/routes/route-planning.spec.ts](tests/e2e/routes/route-planning.spec.ts) | RP-04 |
+| TC-14 | Clearing all areas disables Continue and selecting all enables it | Onboarding | High | [tests/e2e/onboarding/onboarding.spec.ts](tests/e2e/onboarding/onboarding.spec.ts) | ONB-01 |
+| TC-15 | Dropping 1,224 valid CSV records enables the truck step | Onboarding | High | [tests/e2e/onboarding/onboarding.spec.ts](tests/e2e/onboarding/onboarding.spec.ts) | ONB-02 |
+| TC-16 | Removing a validated CSV restores the drop zone | Onboarding | Medium | [tests/e2e/onboarding/onboarding.spec.ts](tests/e2e/onboarding/onboarding.spec.ts) | ONB-03 |
+| TC-17 | A text file shows a CSV error and leaves no preview | Onboarding | High | [tests/e2e/onboarding/onboarding.spec.ts](tests/e2e/onboarding/onboarding.spec.ts) | ONB-04 |
+| TC-18 | Finishing onboarding with a CSV and truck opens the dashboard | Onboarding | High | [tests/e2e/onboarding/onboarding.spec.ts](tests/e2e/onboarding/onboarding.spec.ts) | ONB-05 |
+| TC-19 | Truck list shows a vehicle name and availability | Truck management | Medium | [tests/e2e/routes/trucks.spec.ts](tests/e2e/routes/trucks.spec.ts) | TRK-01 |
+| TC-20 | Submitting a blank truck form requires a name | Truck management | High | [tests/e2e/routes/trucks.spec.ts](tests/e2e/routes/trucks.spec.ts) | TRK-02 |
+| TC-21 | Zero capacity triggers a warning and keeps the form open | Truck management | High | [tests/e2e/routes/trucks.spec.ts](tests/e2e/routes/trucks.spec.ts) | TRK-03 |
+| TC-22 | A new unavailable truck appears with 5,000 kg capacity | Truck management | High | [tests/e2e/routes/trucks.spec.ts](tests/e2e/routes/trucks.spec.ts) | TRK-04 |
+| TC-23 | Editing a new truck updates its capacity to 6,000 kg | Truck management | High | [tests/e2e/routes/trucks.spec.ts](tests/e2e/routes/trucks.spec.ts) | TRK-05 |
+| TC-24 | All Time history shows area, waste type and collection status | Waste data | Medium | [tests/e2e/waste-data/waste-data.spec.ts](tests/e2e/waste-data/waste-data.spec.ts) | WD-01 |
+| TC-25 | Campus search limits all displayed rows to matching areas | Waste data | High | [tests/e2e/waste-data/waste-data.spec.ts](tests/e2e/waste-data/waste-data.spec.ts) | WD-02 |
+| TC-26 | An unknown area shows an empty message and zero rows | Waste data | Medium | [tests/e2e/waste-data/waste-data.spec.ts](tests/e2e/waste-data/waste-data.spec.ts) | WD-03 |
+| TC-27 | Biodegradable filter hides all other waste types | Waste data | High | [tests/e2e/waste-data/waste-data.spec.ts](tests/e2e/waste-data/waste-data.spec.ts) | WD-04 |
+| TC-28 | Date range cycles through 30 days and 7 days back to All Time | Waste data | Medium | [tests/e2e/waste-data/waste-data.spec.ts](tests/e2e/waste-data/waste-data.spec.ts) | WD-05 |
+| TC-29 | Dropping a valid CSV previews 1,224 rows and allows cancellation | Waste data | High | [tests/e2e/waste-data/waste-data.spec.ts](tests/e2e/waste-data/waste-data.spec.ts) | WD-06 |
+| TC-30 | Importing historical data writes records and returns a campus match | Waste data | High | [tests/e2e/waste-data/waste-data.spec.ts](tests/e2e/waste-data/waste-data.spec.ts) | WD-07 |
+| TC-31 | Duplicate records trigger an overwrite prompt that can be cancelled | Waste data | High | [tests/e2e/waste-data/waste-data.spec.ts](tests/e2e/waste-data/waste-data.spec.ts) | WD-08 |
+| TC-32 | All Time export downloads a CSV with five headers and data | Waste data | High | [tests/e2e/waste-data/waste-data.spec.ts](tests/e2e/waste-data/waste-data.spec.ts) | WD-09 |
